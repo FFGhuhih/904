@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', 'Noto Sans TC', system-ui, sans-serif;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(circle at 12% 18%, rgba(63, 138, 127, 0.08), transparent 36%),
+      radial-gradient(circle at 88% 12%, rgba(209, 142, 53, 0.09), transparent 32%),
+      radial-gradient(circle at 50% 95%, rgba(63, 138, 127, 0.06), transparent 42%);
+    background-attachment: fixed;
+  }
+
+  html.dark body {
+    background-image:
+      radial-gradient(circle at 14% 16%, rgba(63, 138, 127, 0.16), transparent 38%),
+      radial-gradient(circle at 86% 12%, rgba(209, 142, 53, 0.11), transparent 34%),
+      radial-gradient(circle at 50% 96%, rgba(15, 35, 33, 0.5), transparent 46%);
+  }
+}
+
+@layer components {
+  /* 玻璃擬態卡片 */
+  .glass-panel {
+    @apply bg-white/75 backdrop-blur-xl border border-white/80 shadow-glass dark:bg-slate-900/75 dark:border-slate-800/80 dark:shadow-black/30;
+  }
+
+  .glass-panel-strong {
+    @apply bg-white/90 backdrop-blur-2xl border border-white shadow-glass-lg dark:bg-slate-900/95 dark:border-slate-700/80 dark:shadow-black/50;
+  }
+
+  /* 校園建築網格底紋 */
+  .campus-grid-bg {
+    background-size: 36px 36px;
+    background-image:
+      linear-gradient(to right, rgba(31, 60, 57, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(31, 60, 57, 0.045) 1px, transparent 1px);
+  }
+
+  html.dark .campus-grid-bg {
+    background-image:
+      linear-gradient(to right, rgba(140, 196, 185, 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(140, 196, 185, 0.055) 1px, transparent 1px);
+  }
+
+  /* 微妙紙質噪點與黑板光感 */
+  .campus-ribbon {
+    background: linear-gradient(120deg, #1f3c39 0%, #2f6e66 52%, #3f8a7f 100%);
+  }
+
+  .campus-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-campus-700 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-campus-800 hover:shadow-glow active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 dark:bg-campus-600 dark:hover:bg-campus-500;
+  }
+
+  .campus-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200/90 bg-white/90 px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition-all duration-200 hover:border-campus-300 hover:bg-campus-50/70 hover:text-campus-900 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-200 dark:hover:border-campus-500 dark:hover:bg-slate-800 dark:hover:text-white;
+  }
+
+  .campus-input {
+    @apply w-full rounded-xl border border-slate-200 bg-white/90 px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 shadow-sm transition-all focus:border-campus-500 focus:outline-none focus:ring-4 focus:ring-campus-500/15 dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-campus-400;
+  }
+
+  .stat-chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-slate-200/80 bg-white/80 px-3 py-1 text-xs font-medium text-slate-600 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-300;
+  }
+}
+
+/* 自訂捲軸 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(31, 60, 57, 0.22);
+  border-radius: 9999px;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: rgba(140, 196, 185, 0.25);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(31, 60, 57, 0.4);
+}
